@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>College Explorer</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">College Explorer</div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/compare">Compare</a>
+        <a href="/saved">Saved Schools</a>
+        <a href="/about">About</a>
+        <a href="/help">Help</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Search, compare, and save college options.</h1>
+      <p>College Explorer turns public College Scorecard data into a cleaner decision-support tool for students, families, and advisors.</p>
+    </section>
+
+    <section class="panel">
+      <form id="searchForm" class="form-grid">
+        <div>
+          <label for="search">College name</label>
+          <input id="search" name="search" type="search" placeholder="Try University of Maryland">
+        </div>
+        <div>
+          <label for="state">State</label>
+          <select id="state" name="state" data-state-select>
+            <option value="">Any state</option>
+          </select>
+        </div>
+        <div>
+          <label for="ownership">Type</label>
+          <select id="ownership" name="ownership">
+            <option value="">Any type</option>
+            <option value="1">Public</option>
+            <option value="2">Private nonprofit</option>
+            <option value="3">Private for-profit</option>
+          </select>
+        </div>
+        <button type="submit">Search</button>
+      </form>
+      <p id="status" class="status">Loading...</p>
+    </section>
+
+    <section id="results" class="results" aria-live="polite"></section>
+
+    <section class="panel chart-wrap">
+      <canvas id="tuitionChart" height="120"></canvas>
+    </section>
+
+    <section id="detailDrawer" class="detail-drawer hidden"></section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
